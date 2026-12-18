@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account</title>
+  <link rel="stylesheet" href="Style_interface.css" />
+</head>
+<body>
+
+  <div class="center-wrapper">
+    <div class="single-account-card">
+      <div class="card-header">Create Account</div>
+
+      <form action="#" method="POST" id="accountForm">
+        <div class="card-body">
+
+          <div class="row">
+            <div class="field">
+              <label for="fname">First name <span>*</span></label>
+              <input type="text" id="fname" name="fname" placeholder="enter your first name" required>
+            </div>
+            <div class="field">
+              <label for="lname">Last name</label>
+              <input type="text" id="lname" name="lname" placeholder="enter your last name">
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="email">Email <span>*</span></label>
+            <input type="email" id="email" name="email" placeholder="enter your email" required>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="password">Password <span>*</span></label>
+              <input type="password" id="password" name="password" placeholder="enter your password" required>
+            </div>
+            <div class="field">
+              <label for="confirm-password">Confirm Password <span>*</span></label>
+              <input type="password" id="confirm-password" name="confirm-password" placeholder="enter your password again" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Gender:</label>
+              <div class="inline-options">
+                <label><input type="radio" name="gender" value="male"> Male</label>
+                <label><input type="radio" name="gender" value="female"> Female</label>
+                <label><input type="radio" name="gender" value="other"> Other</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Hobbies</label>
+              <div class="inline-options">
+                <label><input type="checkbox" name="hobbies" value="music"> Music</label>
+                <label><input type="checkbox" name="hobbies" value="sports"> Sports</label>
+                <label><input type="checkbox" name="hobbies" value="travel"> Travel</label>
+                <label><input type="checkbox" name="hobbies" value="movies"> Movies</label>
+                <label><input type="checkbox" name="hobbies" value="reading"> Reading</label>
+                <label><input type="checkbox" name="hobbies" value="gaming"> Gaming</label>
+                <label><input type="checkbox" name="hobbies" value="cooking"> Cooking</label>
+                <label><input type="checkbox" name="hobbies" value="other" id="otherHobbyCheck"> Other</label>
+              </div>
+              <div class="other-hobby-input" id="otherHobbyBox">
+                <input type="text" id="otherHobbyText" name="other-hobby" placeholder="Enter the new hobby you are interested in...">
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="income-source">Source of Income</label>
+              <select id="income-source" name="income-source">
+                <option value="employed">Employed</option>
+                <option value="self-employed">Self-Employed</option>
+                <option value="business">Business</option>
+                <option value="student">Student</option>
+                <option value="unemployed">Unemployed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="income">Income</label>
+              <div class="slider-box">
+                <input type="range" id="income" name="income" min="0" max="100" value="20" oninput="document.getElementById('income-val').innerText = this.value + 'K'">
+                <span class="badge" id="income-val">20K</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="profile-pic">Upload Profile Picture</label>
+              <input type="file" id="profile-pic" name="profile-pic" accept="image/*">
+            </div>
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" value="18" min="1" max="120">
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="bio">Bio</label>
+            <textarea id="bio" name="bio" placeholder="Tell us a little about yourself..."></textarea>
+          </div>
+
+          <div class="terms">
+            <input type="checkbox" id="terms" required>
+            <label for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
+          </div>
+
+        </div>
+
+        <div class="card-footer">
+          <button type="reset" class="btn btn-reset" id="resetBtn">Reset</button>
+          <button type="submit" class="btn btn-submit">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const otherCheck = document.getElementById('otherHobbyCheck');
+    const otherBox = document.getElementById('otherHobbyBox');
+    const otherText = document.getElementById('otherHobbyText');
+
+    otherCheck.addEventListener('change', function () {
+      if (this.checked) {
+        otherBox.style.display = 'block';
+        otherText.required = true;
+        otherText.focus();
+      } else {
+        otherBox.style.display = 'none';
+        otherText.required = false;
+        otherText.value = '';
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function () {
+      otherBox.style.display = 'none';
+      otherText.required = false;
+      document.getElementById('income-val').innerText = '20K';
+    });
+
+    document.getElementById('accountForm').addEventListener('submit', function (e) {
+      const pass = document.getElementById('password').value;
+      const confirmPass = document.getElementById('confirm-password').value;
+      if (pass !== confirmPass) {
+        e.preventDefault();
+        alert('Passwords do not match! Please re-enter.');
+      }
+    });
+  </script>
+
+</body>
+</html>
+ 	

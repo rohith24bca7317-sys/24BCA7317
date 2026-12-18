@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red & Gold Login Form</title>
+
+  <!-- Google Fonts: Cinzel & Poppins -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+
+  <!-- Font Awesome 4.7.0 Icons -->
+  <link rel="stylesheet" href="https://cloudflare.com" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #5c0811 0%, #240206 60%, #120103 100%);
+      color: #fff8e7;
+      padding: 20px;
+    }
+
+    .login-card {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(180deg, rgba(44, 5, 11, 0.96) 0%, rgba(22, 2, 6, 0.99) 100%);
+      border: 1.5px solid #d4af37;
+      border-radius: 16px;
+      padding: 40px 32px 34px;
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.8),
+        0 0 24px rgba(212, 175, 55, 0.2);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Top Gold Accent Bar */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #8b0000, #ffd700, #8b0000);
+    }
+
+    .login-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffd700;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #d9be8c;
+      margin-bottom: 28px;
+    }
+
+    /* Form Inputs with Font Awesome 4.7 Icons */
+    .input-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .input-group i.icon-left {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #d4af37;
+      font-size: 16px;
+    }
+
+    .input-group i.icon-right {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #d4af37;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 13px 40px 13px 42px;
+      background: rgba(18, 2, 5, 0.8);
+      border: 1px solid #9e1b24;
+      border-radius: 9px;
+      color: #fff8e7;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .input-group input::placeholder {
+      color: #9c8256;
+    }
+
+    .input-group input:focus {
+      border-color: #ffd700;
+      box-shadow: 0 0 8px rgba(255, 215, 0, 0.35);
+    }
+
+    /* Options Row */
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #d9be8c;
+      margin: 4px 0 24px;
+    }
+
+    .options-row label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .options-row input[type="checkbox"] {
+      accent-color: #d4af37;
+    }
+
+    .options-row a {
+      color: #ffd700;
+      text-decoration: none;
+    }
+
+    .options-row a:hover {
+      text-decoration: underline;
+    }
+
+    /* Gold Submit Button */
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #b8860b, #ffd700, #d4af37);
+      color: #240206;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    /* Divider */
+    .divider {
+      margin: 24px 0 18px;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      position: relative;
+    }
+
+    .divider span {
+      position: relative;
+      top: -11px;
+      background: #1a0205;
+      padding: 0 12px;
+      font-size: 11.5px;
+      color: #b5975c;
+      letter-spacing: 0.8px;
+    }
+
+    /* Social Media PNG Icons Container */
+    .social-png-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .social-png-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid #d4af37;
+      background: rgba(255, 248, 231, 0.08);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .social-png-btn img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    .social-png-btn:hover {
+      background: #d4af37;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(255, 215, 0, 0.35);
+    }
+
+    /* Footer */
+    .register-link {
+      font-size: 13px;
+      color: #d9be8c;
+    }
+
+    .register-link a {
+      color: #ffd700;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="top-bar"></div>
+
+    <h2>Login</h2>
+    <p class="subtitle">Sign in to access your account</p>
+
+    <form action="#" method="POST">
+      <!-- Username Input with Font Awesome 4.7 Icon -->
+      <div class="input-group">
+        <i class="fa fa-user icon-left" aria-hidden="true"></i>
+        <input type="text" placeholder="Username or Email" required />
+      </div>
+
+      <!-- Password Input with Font Awesome 4.7 Icons -->
+      <div class="input-group">
+        <i class="fa fa-lock icon-left" aria-hidden="true"></i>
+        <input type="password" id="password" placeholder="Password" required />
+        <i class="fa fa-eye icon-right" id="togglePassword" title="Show/Hide Password" aria-hidden="true"></i>
+      </div>
+
+      <!-- Remember Me & Forgot Password -->
+      <div class="options-row">
+        <label>
+          <input type="checkbox" /> Remember me
+        </label>
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <!-- Submit Button with Font Awesome 4.7 Icon -->
+      <button type="submit" class="btn-login">
+        <i class="fa fa-sign-in" aria-hidden="true"></i> Sign In
+      </button>
+    </form>
+
+    <div class="divider">
+      <span>OR LOGIN WITH</span>
+    </div>
+
+    <!-- Social Media Downloaded PNG Icons -->
+    <div class="social-png-row">
+      <a href="#" class="social-png-btn" title="Login with Google">
+        <img src="google.png" alt="Google" />
+      </a>
+      <a href="#" class="social-png-btn" title="Login with Facebook">
+        <img src="facebook.png" alt="Facebook" />
+      </a>
+      <a href="#" class="social-png-btn" title="Login with Twitter">
+        <img src="twitter.png" alt="Twitter" />
+      </a>
+    </div>
+
+    <p class="register-link">
+      Don't have an account? <a href="#">Sign Up</a>
+    </p>
+  </div>
+
+  <!-- Password Show/Hide Toggle -->
+  <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    togglePassword.addEventListener('click', function () {
+      const isPassword = passwordInput.getAttribute('type') === 'password';
+      passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+      this.classList.toggle('fa-eye');
+      this.classList.toggle('fa-eye-slash');
+    });
+  </script>
+
+</body>
+</html>
